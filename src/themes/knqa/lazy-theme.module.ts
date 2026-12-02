@@ -16,11 +16,14 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 import { RootModule } from '../../app/root.module';
 import { SearchResultsSkeletonComponent } from '../../app/shared/search/search-results/search-results-skeleton/search-results-skeleton.component';
+import { AdminSidebarComponent } from './app/admin/admin-sidebar/admin-sidebar.component';
 import { CommunityListComponent } from './app/community-list-page/community-list/community-list.component';
 import { CommunityPageSubCollectionListComponent } from './app/community-page/sections/sub-com-col-section/sub-collection-list/community-page-sub-collection-list.component';
 import { CommunityPageSubCommunityListComponent } from './app/community-page/sections/sub-com-col-section/sub-community-list/community-page-sub-community-list.component';
 import { HomePageComponent } from './app/home-page/home-page.component';
+import { EndUserAgreementComponent } from './app/info/end-user-agreement/end-user-agreement.component';
 import { LoginPageComponent } from './app/login-page/login-page.component';
+import { LogoutPageComponent } from './app/logout-page/logout-page.component';
 import { AccessStatusBadgeComponent } from './app/shared/object-collection/shared/badges/access-status-badge/access-status-badge.component';
 import { ObjectListComponent } from './app/shared/object-list/object-list.component';
 import { SearchFiltersComponent } from './app/shared/search/search-filters/search-filters.component';
@@ -30,6 +33,9 @@ import { SearchSidebarComponent } from './app/shared/search/search-sidebar/searc
 const DECLARATIONS = [
   HomePageComponent,
   LoginPageComponent,
+  LogoutPageComponent,
+  EndUserAgreementComponent,
+  AdminSidebarComponent,
   CommunityListComponent,
   CommunityPageSubCommunityListComponent,
   CommunityPageSubCollectionListComponent,

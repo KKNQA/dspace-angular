@@ -169,7 +169,7 @@
   "error.top-level-communities": "Error fetching top-level knowledge areas",
 
   // DSpace default: "Communities in DSpace"
-  "home.top-level-communities.head": "Knowledge Areas in DSpace",
+  "home.top-level-communities.head": "Knowledge Areas",
 
   // DSpace default: "Select a community to browse its collections."
   "home.top-level-communities.help": "Select a knowledge area to browse its collections.",
@@ -240,6 +240,53 @@
   // DSpace default: "This form allows you to perform changes to the access conditions of all the items owned by any collection under this community. Changes may be performed to either all Item metadata or all content (bitstreams)."
   "community-access-control-title": "This form allows you to perform changes to the access conditions of all the items owned by any collection under this knowledge area. Changes may be performed to either all Item metadata or all content (bitstreams).",
 
+  // ---------- Overrides of official DSpace labels (the site is "the KNQA Digital Repository", not "DSpace") ----------
+
+  // DSpace default: "DSpace"
+  "title": "KNQA Digital Repository",
+
+  // DSpace default: "An error occurred during login via ORCID. Make sure you have shared your ORCID account email address with DSpace. If the error persists, contact the administrator"
+  "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have shared your ORCID account email address with the KNQA Digital Repository. If the error persists, contact the administrator",
+
+  // DSpace default: "The metadata registry maintains a list of all metadata fields available in the repository. These fields may be divided amongst multiple schemas. However, DSpace requires the qualified Dublin Core schema."
+  "admin.registries.metadata.description": "The metadata registry maintains a list of all metadata fields available in the repository. These fields may be divided amongst multiple schemas. However, the repository requires the qualified Dublin Core schema.",
+
+  // DSpace default: "Search all of DSpace"
+  "dso-selector.set-scope.community.button": "Search the whole repository",
+
+  // DSpace default: "Thanks for sharing your feedback about the DSpace system. Your comments are appreciated!"
+  "info.feedback.info": "Thanks for sharing your feedback about the KNQA Digital Repository. Your comments are appreciated!",
+
+  // DSpace default: "Log out from DSpace"
+  "logout.form.header": "Log out of the KNQA Digital Repository",
+
+  // DSpace default: "MyDSpace"
+  "mydspace.breadcrumbs": "My Workspace",
+
+  // DSpace default: "Search in MyDSpace..."
+  "mydspace.search-form.placeholder": "Search in My Workspace...",
+
+  // DSpace default: "My DSpace status:"
+  "mydspace.status": "Status:",
+
+  // DSpace default: "MyDSpace"
+  "mydspace.title": "My Workspace",
+
+  // DSpace default: "MyDSpace"
+  "nav.mydspace": "My Workspace",
+
+  // DSpace default: "No DSpace project selected. A new project will be created based on the suggestion data."
+  "quality-assurance.event.accept.description": "No project selected. A new project will be created based on the suggestion data.",
+
+  // DSpace default: "Register an account to subscribe to collections for email updates, and submit new items to DSpace."
+  "register-page.registration.info": "Register an account to subscribe to collections for email updates, and submit new items to the KNQA Digital Repository.",
+
+  // DSpace default: "Enter a query above to find items from the web to import in to DSpace."
+  "submission.import-external.page.hint": "Enter a query above to find items from the web to import into the repository.",
+
+  // DSpace default: "Back to MyDSpace"
+  "submission.import-external.back-to-my-dspace": "Back to My Workspace",
+
   // ---------- KNQA-only labels (theme header, footer and homepage) ----------
 
   "footer.knqa.blurb": "A centralized platform for the preservation and dissemination of Kenya's national qualification standards, research papers, and official government publications.",
@@ -250,7 +297,7 @@
   "footer.knqa.legal.head": "Legal & Support",
   "footer.knqa.contact.head": "Contact",
   "footer.knqa.contact.address1": "KNQA Headquarters,",
-  "footer.knqa.contact.address2": "Upper Hill, Nairobi, Kenya",
+  "footer.knqa.contact.address2": "NACOSTI Building,4th Floor, Off Waiyaki Way, Upper Kabete",
   "footer.knqa.copyright": "© {{ year }} Kenya National Qualifications Authority (KNQA). An Agency of the Government of Kenya.",
   "home.knqa.hero.title.line1": "Kenya National Qualifications Authority",
   "home.knqa.hero.title.line2": "Digital Repository",

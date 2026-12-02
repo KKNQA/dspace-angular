@@ -19,6 +19,9 @@ Based on: **dspace-9.4**. Update this line after each upgrade.
 | `home-page/recent-item-list/` (subclass) | `home-page/recent-item-list/` | "Latest Deposits" timeline |
 | `shared/object-list/community-list-element/` | `shared/object-list/community-list-element/` | Knowledge Area icons |
 | `login-page/` | `login-page/` | KNQA lockup above the sign-in card |
+| `logout-page/` | `logout-page/` | KNQA lockup instead of the DSpace logo |
+| `admin/admin-sidebar/` | `admin/admin-sidebar/` | KNQA emblem instead of the DSpace mini logo (template otherwise identical) |
+| `info/end-user-agreement/` (+ `end-user-agreement-content/`, KNQA-only) | `info/end-user-agreement/` and its `end-user-agreement-content/` | Agreement text without the DSpace software licence footnote |
 | `item-page/simple/item-types/untyped-item/` | `item-page/simple/item-types/untyped-item/` | Document-details layout |
 | `item-page/simple/item-types/publication/` | `item-page/simple/item-types/publication/` | Same layout plus relations |
 
@@ -42,7 +45,8 @@ or wrong homepage numbers point here): `home-page/featured-publications/`,
 `home-page/repository-insights/`, `home-page/top-collections/`.
 
 Core files KNQA must edit (DSpace's documented theme registration):
-`angular.json`, `src/themes/eager-themes.module.ts`, `config/config.yml`.
+`angular.json` (also serves the KNQA `favicon.ico` at `/favicon.ico`), `src/themes/eager-themes.module.ts`,
+`config/config.yml`, `src/index.html` (tab title and favicon before the app loads).
 Generated core file: `src/assets/i18n/en.json5` (see `scripts/knqa-i18n.ts`).
 
 ## What upstream changed in the overridden components
@@ -52,7 +56,7 @@ OLD=dspace-9.1; NEW=dspace-9.4     # previous and new release tags
 git diff $OLD $NEW --stat -- \
   src/app/header src/app/header-nav-wrapper src/app/navbar src/app/footer \
   src/app/home-page src/app/login-page src/app/shared/object-list/community-list-element \
-  src/app/item-page/simple/item-types/untyped-item src/app/item-page/simple/item-types/publication
+  src/app/item-page/simple/item-types/untyped-item src/app/item-page/simple/item-types/publication \n  src/app/logout-page src/app/admin/admin-sidebar src/app/info/end-user-agreement
 # How the official theme skeleton changed (stub imports, module lists):
 git diff $OLD $NEW --stat -- src/themes/custom
 ```

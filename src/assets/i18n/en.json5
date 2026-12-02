@@ -31,7 +31,7 @@
 
   "error-page.description.404": "Page not found",
 
-  "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have shared your ORCID account email address with DSpace. If the error persists, contact the administrator",
+  "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have shared your ORCID account email address with the KNQA Digital Repository. If the error persists, contact the administrator",
 
   "listelement.badge.access-status": "Access status:",
 
@@ -151,7 +151,7 @@
 
   "admin.registries.metadata.breadcrumbs": "Metadata registry",
 
-  "admin.registries.metadata.description": "The metadata registry maintains a list of all metadata fields available in the repository. These fields may be divided amongst multiple schemas. However, DSpace requires the qualified Dublin Core schema.",
+  "admin.registries.metadata.description": "The metadata registry maintains a list of all metadata fields available in the repository. These fields may be divided amongst multiple schemas. However, the repository requires the qualified Dublin Core schema.",
 
   "admin.registries.metadata.form.create": "Create metadata schema",
 
@@ -1797,7 +1797,7 @@
 
   "dso-selector.set-scope.community.head": "Select a search scope",
 
-  "dso-selector.set-scope.community.button": "Search all of DSpace",
+  "dso-selector.set-scope.community.button": "Search the whole repository",
 
   "dso-selector.set-scope.community.or-divider": "or",
 
@@ -2219,7 +2219,7 @@
 
   "home.title": "Home",
 
-  "home.top-level-communities.head": "Knowledge Areas in DSpace",
+  "home.top-level-communities.head": "Knowledge Areas",
 
   "home.top-level-communities.help": "Select a knowledge area to browse its collections.",
 
@@ -2291,7 +2291,7 @@
 
   "info.feedback.title": "Feedback",
 
-  "info.feedback.info": "Thanks for sharing your feedback about the DSpace system. Your comments are appreciated!",
+  "info.feedback.info": "Thanks for sharing your feedback about the KNQA Digital Repository. Your comments are appreciated!",
 
   "info.feedback.email_help": "This address will be used to follow up on your feedback.",
 
@@ -3441,7 +3441,7 @@
 
   "login.breadcrumbs": "Login",
 
-  "logout.form.header": "Log out from DSpace",
+  "logout.form.header": "Log out of the KNQA Digital Repository",
 
   "logout.form.submit": "Log out",
 
@@ -3623,7 +3623,7 @@
 
   "metadata-export-search.submit.error": "Starting the export has failed",
 
-  "mydspace.breadcrumbs": "MyDSpace",
+  "mydspace.breadcrumbs": "My Workspace",
 
   "mydspace.description": "",
 
@@ -3677,7 +3677,7 @@
 
   "mydspace.results.no-uri": "No URI",
 
-  "mydspace.search-form.placeholder": "Search in MyDSpace...",
+  "mydspace.search-form.placeholder": "Search in My Workspace...",
 
   "mydspace.show.workflow": "Workflow tasks",
 
@@ -3685,7 +3685,7 @@
 
   "mydspace.show.supervisedWorkspace": "Supervised items",
 
-  "mydspace.status": "My DSpace status:",
+  "mydspace.status": "Status:",
 
   "mydspace.status.mydspaceArchived": "Archived",
 
@@ -3697,7 +3697,7 @@
 
   "mydspace.status.mydspaceWorkspace": "Workspace",
 
-  "mydspace.title": "MyDSpace",
+  "mydspace.title": "My Workspace",
 
   "mydspace.upload.upload-failed": "Error creating new workspace. Please verify the content uploaded before retry.",
 
@@ -3733,7 +3733,7 @@
 
   "nav.main.description": "Main navigation bar",
 
-  "nav.mydspace": "MyDSpace",
+  "nav.mydspace": "My Workspace",
 
   "nav.profile": "Profile",
 
@@ -3861,7 +3861,7 @@
 
   "quality-assurance.event.reject.description": "This operation can't be undone. Reject this suggestion?",
 
-  "quality-assurance.event.accept.description": "No DSpace project selected. A new project will be created based on the suggestion data.",
+  "quality-assurance.event.accept.description": "No project selected. A new project will be created based on the suggestion data.",
 
   "quality-assurance.event.action.cancel": "Cancel",
 
@@ -4357,7 +4357,7 @@
 
   "register-page.registration.header": "New user registration",
 
-  "register-page.registration.info": "Register an account to subscribe to collections for email updates, and submit new items to DSpace.",
+  "register-page.registration.info": "Register an account to subscribe to collections for email updates, and submit new items to the KNQA Digital Repository.",
 
   "register-page.registration.email": "Email Address *",
 
@@ -5064,9 +5064,9 @@
 
   "submission.import-external.title.none": "Import metadata from an external source",
 
-  "submission.import-external.page.hint": "Enter a query above to find items from the web to import in to DSpace.",
+  "submission.import-external.page.hint": "Enter a query above to find items from the web to import into the repository.",
 
-  "submission.import-external.back-to-my-dspace": "Back to MyDSpace",
+  "submission.import-external.back-to-my-dspace": "Back to My Workspace",
 
   "submission.import-external.search.placeholder": "Search the external source",
 
@@ -5942,7 +5942,7 @@
 
   "thumbnail.person.placeholder": "No Profile Picture Available",
 
-  "title": "DSpace",
+  "title": "KNQA Digital Repository",
 
   "vocabulary-treeview.header": "Hierarchical tree view",
 
@@ -7251,7 +7251,7 @@
   "footer.knqa.legal.head": "Legal & Support",
   "footer.knqa.contact.head": "Contact",
   "footer.knqa.contact.address1": "KNQA Headquarters,",
-  "footer.knqa.contact.address2": "Upper Hill, Nairobi, Kenya",
+  "footer.knqa.contact.address2": "NACOSTI Building,4th Floor, Off Waiyaki Way, Upper Kabete",
   "footer.knqa.copyright": "© {{ year }} Kenya National Qualifications Authority (KNQA). An Agency of the Government of Kenya.",
   "home.knqa.hero.title.line1": "Kenya National Qualifications Authority",
   "home.knqa.hero.title.line2": "Digital Repository",
