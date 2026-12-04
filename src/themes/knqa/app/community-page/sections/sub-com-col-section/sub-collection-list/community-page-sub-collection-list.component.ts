@@ -3,11 +3,16 @@ import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { CommunityPageSubCollectionListComponent as BaseComponent } from '../../../../../../../app/community-page/sections/sub-com-col-section/sub-collection-list/community-page-sub-collection-list.component';
+import { Collection } from '../../../../../../../app/core/shared/collection.model';
 import { ErrorComponent } from '../../../../../../../app/shared/error/error.component';
 import { ThemedLoadingComponent } from '../../../../../../../app/shared/loading/themed-loading.component';
 import { ObjectCollectionComponent } from '../../../../../../../app/shared/object-collection/object-collection.component';
 import { VarDirective } from '../../../../../../../app/shared/utils/var.directive';
+import { KnqaDisplayOrderSubject } from '../../../../knqa-display-order';
 
+/**
+ * A knowledge area's collections, in the committee's order (knqa-display-order.ts).
+ */
 @Component({
   selector: 'ds-themed-community-page-sub-collection-list',
   // styleUrls: ['./community-page-sub-collection-list.component.scss'],
@@ -24,4 +29,5 @@ import { VarDirective } from '../../../../../../../app/shared/utils/var.directiv
   ],
 })
 export class CommunityPageSubCollectionListComponent extends BaseComponent {
+  subCollectionsRDObs = new KnqaDisplayOrderSubject<Collection>();
 }

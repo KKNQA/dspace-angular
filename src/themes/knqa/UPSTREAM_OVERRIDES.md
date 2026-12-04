@@ -15,7 +15,7 @@ Based on: **dspace-9.4**. Update this line after each upgrade.
 | `footer/` | `footer/` | 4-column KNQA footer and bottom bar |
 | `home-page/` | `home-page/home-page.component.*` | Homepage layout and new sections |
 | `home-page/home-news/` | `home-page/home-news/` | Hero, search, live statistics |
-| `home-page/top-level-community-list/` | `home-page/top-level-community-list/` | "Browse Collections" card grid |
+| `home-page/top-level-community-list/` | `home-page/top-level-community-list/` | "Browse Collections" card grid, in the committee's order |
 | `home-page/recent-item-list/` (subclass) | `home-page/recent-item-list/` | "Latest Deposits" timeline |
 | `shared/object-list/community-list-element/` | `shared/object-list/community-list-element/` | Knowledge Area icons |
 | `login-page/` | `login-page/` | KNQA lockup above the sign-in card |
@@ -24,17 +24,18 @@ Based on: **dspace-9.4**. Update this line after each upgrade.
 | `info/end-user-agreement/` (+ `end-user-agreement-content/`, KNQA-only) | `info/end-user-agreement/` and its `end-user-agreement-content/` | Agreement text without the DSpace software licence footnote |
 | `item-page/simple/item-types/untyped-item/` | `item-page/simple/item-types/untyped-item/` | Document-details layout |
 | `item-page/simple/item-types/publication/` | `item-page/simple/item-types/publication/` | Same layout plus relations |
+| `community-list-page/knqa-community-list.service.ts` (subclass, provided by `community-list-page/community-list/`) | `community-list-page/community-list-service.ts` | "View all" tree in the committee's order. Assumes upstream lists a community's collections last |
 
 Small skeleton overrides kept on purpose (removing them would change behaviour or styling):
 
 | KNQA file (`src/themes/knqa/app/…`) | Why it stays |
 |---|---|
-| `community-list-page/community-list/` | Drops the base component's SCSS |
+| `community-list-page/community-list/` | Drops the base component's SCSS; provides the KNQA ordering service |
 | `shared/object-collection/shared/badges/access-status-badge/` | Drops the base component's SCSS (badges are styled globally) |
 | `shared/dso-selector/modal-wrappers/edit-item-selector/` | Template differs from the base |
 | `shared/search/search-filters/`, `search-settings/`, `search-sidebar/` | Provide `SearchConfigurationService` the way the skeleton does |
 | `shared/object-list/collection-list-element/`, `browse-entry-list-element/`, `search-result-list-element/…/item/`, `sidebar-search-list-element/…/publication/`, `entity-groups/…/journal`, `journal-issue`, `journal-volume`, `person` | Registered with `@listableObjectComponent(…, 'knqa')`. A theme registration ranks above DSpace's context-specific ones, so removing these changes which component renders (e.g. on the admin search and community pages; found by KNQA CI in Gate 3) |
-| `community-page/sections/sub-com-col-section/*`, `shared/object-list/object-list.component.*` | No fade-in animation / default change detection, unlike the base. Kept to be safe |
+| `community-page/sections/sub-com-col-section/*`, `shared/object-list/object-list.component.*` | No fade-in animation / default change detection, unlike the base. Kept to be safe. `sub-collection-list/` also orders an area's collections |
 
 Every other component uses the official DSpace version directly. Theme stubs that only
 pointed at the base template were removed in Gate 3; do not re-add stubs from
@@ -43,6 +44,10 @@ pointed at the base template were removed in Gate 3; do not re-add stubs from
 New KNQA-only components (no upstream base, but they use DSpace services; a failing build
 or wrong homepage numbers point here): `home-page/featured-publications/`,
 `home-page/repository-insights/`, `home-page/top-collections/`.
+
+Display order: `knqa-display-order.ts` lists the handles of the knowledge areas and collections in
+the order the document classification committee agreed (DSpace only sorts A to Z). Add a new
+area or collection's handle there; until then it shows after the listed ones, A to Z.
 
 Core files KNQA must edit (DSpace's documented theme registration):
 `angular.json` (also serves the KNQA `favicon.ico` at `/favicon.ico`), `src/themes/eager-themes.module.ts`,
@@ -56,7 +61,9 @@ OLD=dspace-9.1; NEW=dspace-9.4     # previous and new release tags
 git diff $OLD $NEW --stat -- \
   src/app/header src/app/header-nav-wrapper src/app/navbar src/app/footer \
   src/app/home-page src/app/login-page src/app/shared/object-list/community-list-element \
-  src/app/item-page/simple/item-types/untyped-item src/app/item-page/simple/item-types/publication \n  src/app/logout-page src/app/admin/admin-sidebar src/app/info/end-user-agreement
+  src/app/item-page/simple/item-types/untyped-item src/app/item-page/simple/item-types/publication \
+  src/app/logout-page src/app/admin/admin-sidebar src/app/info/end-user-agreement \
+  src/app/community-list-page src/app/community-page/sections/sub-com-col-section
 # How the official theme skeleton changed (stub imports, module lists):
 git diff $OLD $NEW --stat -- src/themes/custom
 ```
