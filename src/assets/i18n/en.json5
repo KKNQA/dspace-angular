@@ -1423,11 +1423,11 @@
 
   "collection.source.update.notifications.error.title": "Server Error",
 
-  "communityList.breadcrumbs": "Knowledge Area List",
+  "communityList.breadcrumbs": "Knowledge Areas",
 
-  "communityList.tabTitle": "Knowledge Area List",
+  "communityList.tabTitle": "Knowledge Areas",
 
-  "communityList.title": "List of Knowledge Areas",
+  "communityList.title": "Explore Knowledge Areas",
 
   "communityList.showMore": "Show More",
 
@@ -7261,6 +7261,22 @@
   "home.knqa.stats.collections": "Collections",
   "home.knqa.browse.head": "Browse Collections",
   "home.knqa.browse.view-all": "View All Knowledge Areas",
+  "communityList.knqa.lead": "Discover qualifications resources, research and institutional publications organized by knowledge area.",
+  "communityList.knqa.search.label": "Search knowledge areas and collections",
+  "communityList.knqa.search.placeholder": "Search knowledge areas and collections...",
+  "communityList.knqa.count": "{{ count }} Knowledge Areas",
+  "communityList.knqa.count.one": "1 Knowledge Area",
+  "communityList.knqa.expand-all": "Expand All",
+  "communityList.knqa.collapse-all": "Collapse All",
+  "communityList.knqa.collections": "{{ count }} collections",
+  "communityList.knqa.collections.one": "1 collection",
+  "communityList.knqa.sub-areas": "{{ count }} sub-areas",
+  "communityList.knqa.sub-areas.one": "1 sub-area",
+  "communityList.knqa.toggle": "Show or hide the collections in {{ name }}",
+  "communityList.knqa.empty-area": "No collections in this knowledge area yet.",
+  "communityList.knqa.no-results.head": "No matching knowledge areas or collections",
+  "communityList.knqa.no-results.body": "Try other keywords, or clear the search to see all knowledge areas.",
+  "communityList.knqa.none": "There are no knowledge areas yet.",
   "home.knqa.featured.head": "Featured Publications",
   "home.knqa.featured.download": "Download",
   "home.knqa.featured.downloads.label": "{{ count }} downloads",

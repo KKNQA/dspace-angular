@@ -17,7 +17,7 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 import { RootModule } from '../../app/root.module';
 import { SearchResultsSkeletonComponent } from '../../app/shared/search/search-results/search-results-skeleton/search-results-skeleton.component';
 import { AdminSidebarComponent } from './app/admin/admin-sidebar/admin-sidebar.component';
-import { CommunityListComponent } from './app/community-list-page/community-list/community-list.component';
+import { CommunityListPageComponent } from './app/community-list-page/community-list-page.component';
 import { CommunityPageSubCollectionListComponent } from './app/community-page/sections/sub-com-col-section/sub-collection-list/community-page-sub-collection-list.component';
 import { CommunityPageSubCommunityListComponent } from './app/community-page/sections/sub-com-col-section/sub-community-list/community-page-sub-community-list.component';
 import { HomePageComponent } from './app/home-page/home-page.component';
@@ -36,7 +36,7 @@ const DECLARATIONS = [
   LogoutPageComponent,
   EndUserAgreementComponent,
   AdminSidebarComponent,
-  CommunityListComponent,
+  CommunityListPageComponent,
   CommunityPageSubCommunityListComponent,
   CommunityPageSubCollectionListComponent,
   ObjectListComponent,

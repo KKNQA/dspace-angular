@@ -1,0 +1,109 @@
+<div class="container knqa-ka-page">
+  <header class="knqa-ka-header">
+    <h1 class="knqa-ka-title">{{ 'communityList.title' | translate }}</h1>
+    <p class="knqa-ka-lead">{{ 'communityList.knqa.lead' | translate }}</p>
+
+    <div class="knqa-ka-controls">
+      <form role="search" class="knqa-ka-search" (submit)="$event.preventDefault()">
+        <i class="fas fa-search knqa-ka-search-icon" aria-hidden="true"></i>
+        <input type="search" class="form-control" name="knqa-ka-query"
+               [ngModel]="query" (ngModelChange)="onQueryChange($event)"
+               [attr.aria-label]="'communityList.knqa.search.label' | translate"
+               [placeholder]="'communityList.knqa.search.placeholder' | translate">
+      </form>
+
+      @if (areas) {
+        <div class="knqa-ka-actions">
+          <span class="knqa-ka-count" aria-live="polite">
+            {{ (visibleAreas.length === 1 ? 'communityList.knqa.count.one' : 'communityList.knqa.count') | translate: { count: visibleAreas.length } }}
+          </span>
+          <span class="knqa-ka-divider" aria-hidden="true"></span>
+          <button type="button" class="btn knqa-ka-btn" (click)="expandAll()">
+            <i class="fas fa-up-down" aria-hidden="true"></i>
+            {{ 'communityList.knqa.expand-all' | translate }}
+          </button>
+          <button type="button" class="btn knqa-ka-btn" (click)="collapseAll()">
+            <i class="fas fa-down-left-and-up-right-to-center" aria-hidden="true"></i>
+            {{ 'communityList.knqa.collapse-all' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  </header>
+
+  @if (failed) {
+    <ds-error message="{{ 'error.top-level-communities' | translate }}"></ds-error>
+  } @else if (!areas) {
+    <ds-loading message="{{ 'loading.top-level-communities' | translate }}"></ds-loading>
+  } @else {
+    <div class="knqa-ka-list">
+      @for (visible of visibleAreas; track visible.area.id) {
+        @let area = visible.area;
+        @let open = isExpanded(area);
+        <section class="knqa-ka-panel" [class.is-open]="open" [attr.aria-labelledby]="'knqa-ka-name-' + area.id">
+          <div class="knqa-ka-summary" (click)="toggle(area)">
+            <span class="knqa-ka-icon" aria-hidden="true"><i class="fas {{ area.icon }}"></i></span>
+            <div class="knqa-ka-summary-text">
+              <div class="knqa-ka-name-row">
+                <h2 class="knqa-ka-name" [id]="'knqa-ka-name-' + area.id">
+                  <a [routerLink]="area.route" (click)="$event.stopPropagation()">{{ area.name }}</a>
+                </h2>
+                <span class="knqa-ka-meta">
+                  {{ (area.collectionCount === 1 ? 'communityList.knqa.collections.one' : 'communityList.knqa.collections') | translate: { count: area.collectionCount } }}
+                  @if (area.subAreaCount > 0) {
+                    · {{ (area.subAreaCount === 1 ? 'communityList.knqa.sub-areas.one' : 'communityList.knqa.sub-areas') | translate: { count: area.subAreaCount } }}
+                  }
+                </span>
+              </div>
+              @if (area.description) {
+                <p class="knqa-ka-description">{{ area.description }}</p>
+              }
+            </div>
+            <button type="button" class="knqa-ka-toggle"
+                    [attr.aria-expanded]="open"
+                    [attr.aria-controls]="'knqa-ka-entries-' + area.id"
+                    [attr.aria-label]="'communityList.knqa.toggle' | translate: { name: area.name }"
+                    (click)="$event.stopPropagation(); toggle(area)">
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="knqa-ka-entries" [id]="'knqa-ka-entries-' + area.id" [hidden]="!open">
+            @if (visible.entries.length > 0) {
+              <ul>
+                @for (entry of visible.entries; track entry.id) {
+                  <li>
+                    <a class="knqa-ka-entry" [routerLink]="entry.route">
+                      <i class="fas knqa-ka-entry-icon" [class.fa-folder]="!entry.isSubArea" [class.fa-folder-tree]="entry.isSubArea" aria-hidden="true"></i>
+                      <span class="knqa-ka-entry-text">
+                        <span class="knqa-ka-entry-name">{{ entry.name }}</span>
+                        @if (entry.description) {
+                          <span class="knqa-ka-entry-description">{{ entry.description }}</span>
+                        }
+                      </span>
+                      <i class="fas fa-chevron-right knqa-ka-entry-arrow" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="knqa-ka-empty-area">{{ 'communityList.knqa.empty-area' | translate }}</p>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    @if (visibleAreas.length === 0) {
+      <div class="knqa-ka-no-results">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        @if (areas.length > 0) {
+          <p class="knqa-ka-no-results-head">{{ 'communityList.knqa.no-results.head' | translate }}</p>
+          <p>{{ 'communityList.knqa.no-results.body' | translate }}</p>
+        } @else {
+          <p class="knqa-ka-no-results-head">{{ 'communityList.knqa.none' | translate }}</p>
+        }
+      </div>
+    }
+  }
+</div>

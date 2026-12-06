@@ -24,13 +24,12 @@ Based on: **dspace-9.4**. Update this line after each upgrade.
 | `info/end-user-agreement/` (+ `end-user-agreement-content/`, KNQA-only) | `info/end-user-agreement/` and its `end-user-agreement-content/` | Agreement text without the DSpace software licence footnote |
 | `item-page/simple/item-types/untyped-item/` | `item-page/simple/item-types/untyped-item/` | Document-details layout |
 | `item-page/simple/item-types/publication/` | `item-page/simple/item-types/publication/` | Same layout plus relations |
-| `community-list-page/knqa-community-list.service.ts` (subclass, provided by `community-list-page/community-list/`) | `community-list-page/community-list-service.ts` | "View all" tree in the committee's order. Assumes upstream lists a community's collections last |
+| `community-list-page/community-list-page.component.*` | `community-list-page/community-list-page.component.*` (and the `community-list/` tree it contains) | "Explore Knowledge Areas" page: searchable accordion of knowledge areas and their collections, in the committee's order. Loads its own data instead of upstream's tree |
 
 Small skeleton overrides kept on purpose (removing them would change behaviour or styling):
 
 | KNQA file (`src/themes/knqa/app/…`) | Why it stays |
 |---|---|
-| `community-list-page/community-list/` | Drops the base component's SCSS; provides the KNQA ordering service |
 | `shared/object-collection/shared/badges/access-status-badge/` | Drops the base component's SCSS (badges are styled globally) |
 | `shared/dso-selector/modal-wrappers/edit-item-selector/` | Template differs from the base |
 | `shared/search/search-filters/`, `search-settings/`, `search-sidebar/` | Provide `SearchConfigurationService` the way the skeleton does |
@@ -43,7 +42,7 @@ pointed at the base template were removed in Gate 3; do not re-add stubs from
 
 New KNQA-only components (no upstream base, but they use DSpace services; a failing build
 or wrong homepage numbers point here): `home-page/featured-publications/`,
-`home-page/repository-insights/`, `home-page/top-collections/`.
+`home-page/repository-insights/`, `home-page/top-collections/`. Shared helper: `shared/knowledge-area-icon/` (knowledge area name → icon, used by the home tiles and the Knowledge Areas page).
 
 Display order: `knqa-display-order.ts` lists the handles of the knowledge areas and collections in
 the order the document classification committee agreed (DSpace only sorts A to Z). Add a new
