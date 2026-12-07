@@ -18,7 +18,8 @@ Based on: **dspace-9.4**. Update this line after each upgrade.
 | `home-page/top-level-community-list/` | `home-page/top-level-community-list/` | "Browse Collections" card grid, in the committee's order |
 | `home-page/recent-item-list/` (subclass) | `home-page/recent-item-list/` | "Latest Deposits" timeline |
 | `shared/object-list/community-list-element/` | `shared/object-list/community-list-element/` | Knowledge Area icons |
-| `login-page/` | `login-page/` | KNQA lockup above the sign-in card |
+| `login-page/` | `login-page/` | KNQA lockup and "Staff Login" title above the sign-in card |
+| `shared/log-in/` | `shared/log-in/` | "Staff Login" title on the header login dropdown card |
 | `logout-page/` | `logout-page/` | KNQA lockup instead of the DSpace logo |
 | `admin/admin-sidebar/` | `admin/admin-sidebar/` | KNQA emblem instead of the DSpace mini logo (template otherwise identical) |
 | `info/end-user-agreement/` (+ `end-user-agreement-content/`, KNQA-only) | `info/end-user-agreement/` and its `end-user-agreement-content/` | Agreement text without the DSpace software licence footnote |
@@ -59,7 +60,7 @@ Generated core file: `src/assets/i18n/en.json5` (see `scripts/knqa-i18n.ts`).
 OLD=dspace-9.1; NEW=dspace-9.4     # previous and new release tags
 git diff $OLD $NEW --stat -- \
   src/app/header src/app/header-nav-wrapper src/app/navbar src/app/footer \
-  src/app/home-page src/app/login-page src/app/shared/object-list/community-list-element \
+  src/app/home-page src/app/login-page src/app/shared/log-in src/app/shared/object-list/community-list-element \
   src/app/item-page/simple/item-types/untyped-item src/app/item-page/simple/item-types/publication \
   src/app/logout-page src/app/admin/admin-sidebar src/app/info/end-user-agreement \
   src/app/community-list-page src/app/community-page/sections/sub-com-col-section

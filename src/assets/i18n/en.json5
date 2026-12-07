@@ -3437,9 +3437,9 @@
 
   "login.form.submit": "Log in",
 
-  "login.title": "Login",
+  "login.title": "Staff Login",
 
-  "login.breadcrumbs": "Login",
+  "login.breadcrumbs": "Staff Login",
 
   "logout.form.header": "Log out of the KNQA Digital Repository",
 
@@ -7277,6 +7277,7 @@
   "communityList.knqa.no-results.head": "No matching knowledge areas or collections",
   "communityList.knqa.no-results.body": "Try other keywords, or clear the search to see all knowledge areas.",
   "communityList.knqa.none": "There are no knowledge areas yet.",
+  "login.knqa.staff-title": "Staff Login",
   "home.knqa.featured.head": "Featured Publications",
   "home.knqa.featured.download": "Download",
   "home.knqa.featured.downloads.label": "{{ count }} downloads",

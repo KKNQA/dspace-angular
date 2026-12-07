@@ -186,6 +186,12 @@
   // DSpace default: "Please log in to DSpace"
   "login.form.header": "Sign in to the KNQA Digital Repository",
 
+  // DSpace default: "Login"
+  "login.title": "Staff Login",
+
+  // DSpace default: "Login"
+  "login.breadcrumbs": "Staff Login",
+
   // DSpace default: "Repository logo"
   "menu.header.image.logo": "Kenya National Qualifications Authority logo",
 
@@ -323,6 +329,7 @@
   "communityList.knqa.no-results.head": "No matching knowledge areas or collections",
   "communityList.knqa.no-results.body": "Try other keywords, or clear the search to see all knowledge areas.",
   "communityList.knqa.none": "There are no knowledge areas yet.",
+  "login.knqa.staff-title": "Staff Login",
   "home.knqa.featured.head": "Featured Publications",
   "home.knqa.featured.download": "Download",
   "home.knqa.featured.downloads.label": "{{ count }} downloads",

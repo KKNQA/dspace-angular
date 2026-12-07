@@ -15,6 +15,7 @@ import { PublicationComponent } from './app/item-page/simple/item-types/publicat
 import { UntypedItemComponent } from './app/item-page/simple/item-types/untyped-item/untyped-item.component';
 import { NavbarComponent } from './app/navbar/navbar.component';
 import { EditItemSelectorComponent } from './app/shared/dso-selector/modal-wrappers/edit-item-selector/edit-item-selector.component';
+import { LogInComponent } from './app/shared/log-in/log-in.component';
 import { BrowseEntryListElementComponent } from './app/shared/object-list/browse-entry-list-element/browse-entry-list-element.component';
 import { CollectionListElementComponent } from './app/shared/object-list/collection-list-element/collection-list-element.component';
 import { CommunityListElementComponent } from './app/shared/object-list/community-list-element/community-list-element.component';
@@ -48,6 +49,7 @@ const DECLARATIONS = [
   NavbarComponent,
   FooterComponent,
   EditItemSelectorComponent,
+  LogInComponent,
 ];
 
 @NgModule({

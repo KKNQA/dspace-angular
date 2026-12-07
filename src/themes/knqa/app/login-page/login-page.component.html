@@ -2,7 +2,8 @@
   <div class="text-center mt-5 row justify-content-center">
     <div>
       <img class="mb-4 login-logo" src="assets/knqa/images/knqa-logo-h120.png" [alt]="'repository.image.logo' | translate">
-      <h1 class="h3 mb-0 fw-normal">{{"login.form.header" | translate}}</h1>
+      <h1 class="h3 mb-1 knqa-login-title">{{ 'login.knqa.staff-title' | translate }}</h1>
+      <p class="mb-0 text-muted">{{ 'login.form.header' | translate }}</p>
       <ds-log-in
       [isStandalonePage]="true"></ds-log-in>
     </div>

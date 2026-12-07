@@ -1,0 +1,16 @@
+@if ((loading | async) || (isAuthenticated | async)) {
+  <ds-loading class="m-5"></ds-loading>
+}
+@if ((loading | async) !== true && (isAuthenticated | async) !== true) {
+  <div class="px-4 py-3 mx-auto login-container">
+    @if (!isStandalonePage) {
+      <h2 class="knqa-login-card-title">{{ 'login.knqa.staff-title' | translate }}</h2>
+    }
+    @for (authMethod of (authMethods | async); track authMethod; let last = $last) {
+      <ds-log-in-container [authMethod]="authMethod" [isStandalonePage]="isStandalonePage"></ds-log-in-container>
+      @if (!last) {
+        <div class="dropdown-divider my-2"></div>
+      }
+    }
+  </div>
+}
