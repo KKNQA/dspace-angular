@@ -19,8 +19,21 @@ import { hasValue } from '../../../app/shared/empty.util';
 export const KNQA_DISPLAY_ORDER: string[] = [
   // 1. Kenya National Qualifications Framework (KNQF)
   '123456789/46',
+  '123456789/58', //   KNQF Act
+  '123456789/59', //   Regulations
+  '123456789/60', //   KNQF Structure
+  '123456789/61', //   Pathways and Progression
+  '123456789/62', //   Volume of Learning
+  '123456789/63', //   Entry Requirements
+  '123456789/64', //   Level Descriptors
   // 2. National Policies, Standards, Requirements & Guidelines
   '123456789/45',
+  '123456789/52', //   Recognition of Prior Learning (RPL)
+  '123456789/53', //   Kenya Credit Accumulation and Transfer (KCAT)
+  '123456789/54', //   Accreditation System
+  '123456789/55', //   National Qualifications Database (NQD)
+  '123456789/56', //   Assessment & Certification
+  '123456789/57', //   Quality Assurance of Qualifications
   // 3. Research & Publications
   '123456789/44',
   '123456789/51', //   Annual Status Reports
@@ -33,12 +46,31 @@ export const KNQA_DISPLAY_ORDER: string[] = [
 ];
 
 /**
+ * The bare handle (e.g. "123456789/46") of a community or collection. In the Angular models
+ * `handle` is the object's dc.identifier.uri, a full URL such as
+ * "https://erepository.knqa.go.ke/handle/123456789/46" (or an hdl.handle.net URL once handles are
+ * registered), so the URL part is dropped.
+ */
+export function knqaBareHandle(handle: string): string {
+  if (!hasValue(handle)) {
+    return undefined;
+  }
+  for (const marker of ['/handle/', 'hdl.handle.net/']) {
+    const i = handle.lastIndexOf(marker);
+    if (i !== -1) {
+      return handle.substring(i + marker.length).replace(/\/+$/, '');
+    }
+  }
+  return handle;
+}
+
+/**
  * Returns the objects in KNQA display order. Unlisted objects keep their incoming (A to Z) order,
  * after the listed ones.
  */
 export function knqaSortByDisplayOrder<T extends { handle?: string }>(objects: T[]): T[] {
   const rank = (o: T): number => {
-    const i = hasValue(o) ? KNQA_DISPLAY_ORDER.indexOf(o.handle) : -1;
+    const i = hasValue(o) ? KNQA_DISPLAY_ORDER.indexOf(knqaBareHandle(o.handle)) : -1;
     return i === -1 ? KNQA_DISPLAY_ORDER.length : i;
   };
   return objects
